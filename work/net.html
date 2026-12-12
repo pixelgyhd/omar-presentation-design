@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إزاي الإنترنت بيوصل لبيتك — a networks explainer — Omar Ahmed</title><meta name="description" content="University coursework: ten slides that follow one request from a bedroom router to a server across an ocean. Narrated, with the deck advancing on its own."><meta name="theme-color" content="#0B0A09"><script>document.documentElement.className="js"</script><link rel="stylesheet" href="../assets/style.css"></head><body>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إزاي الإنترنت بيوصل لبيتك — a networks explainer — Omar Ahmed</title><meta name="description" content="University coursework: ten slides that follow one request from a bedroom router to a server across an ocean. Narrated, with the deck advancing on its own."><meta name="theme-color" content="#0B0A09"><script>document.documentElement.className="js"</script><link rel="stylesheet" href="../assets/style.css"><script src="../assets/player.js" defer></script></head><body>
 <header><div class="wrap hd">
   <a class="brand" href="../index.html"><b>Omar Ahmed</b><span class="lat">Presentation design</span></a>
   <nav>
@@ -13,13 +13,17 @@
   <p class="k lat">ACADEMIC / NETWORKS · COURSEWORK · ARABIC</p>
   <h1><bdi>إزاي الإنترنت بيوصل لبيتك</bdi></h1>
   <p class="lede">A networks explainer: ten slides that follow one request from a bedroom router to a server across an ocean.</p>
-  <div class="stage">
-    <video id="deckvideo" src="../media/video/net.mp4" poster="../media/stills/net-01.jpg" autoplay muted loop playsinline preload="metadata"></video>
-    <div class="stagebar">
-      <span class="k lat">Motion preview · 0:30 excerpt of 1:50</span>
-      <button class="snd" id="snd" type="button">Sound on</button>
+  <div class="stage player">
+    <video id="deckvideo" src="../media/video/net.mp4" poster="../media/stills/net-01.jpg" muted playsinline preload="metadata"></video>
+    <div class="vbar">
+      <button class="vbtn" id="vpp" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg><svg class="i-pause" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h3.4v12H1zM7.6 1H11v12H7.6z"/></svg></button>
+      <div class="vprog" id="vprog" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0"><i><b id="vfill"></b></i></div>
+      <span class="vtime"><b id="vcur">0:00</b> / <span id="vtot">0:00</span></span>
+      <button class="vbtn snd" id="vsnd" type="button">Sound on</button>
+      <button class="vbtn" id="vfs" type="button" aria-label="Fullscreen"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h4v1.6H2.6V5H1zM9 1h4v4h-1.6V2.6H9zM1 9h1.6v2.4H5V13H1zM11.4 9H13v4H9v-1.6h2.4z"/></svg></button>
     </div>
   </div>
+  <div class="stagebar"><span class="k lat">Motion preview · 0:30 excerpt of 1:50</span></div>
   <div class="spec">
     <div><span>Sector</span><b>Academic / Networks</b></div>
     <div><span>Language</span><b>Arabic</b></div>
