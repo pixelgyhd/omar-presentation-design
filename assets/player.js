@@ -6,7 +6,7 @@
 
   function fmt(t) {
     if (!isFinite(t) || t < 0) return '0:00';
-    var m = Math.floor(t / 60), s = Math.round(t % 60);
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
     if (s === 60) { m++; s = 0; }
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
@@ -72,9 +72,16 @@
     if (player) player.classList.toggle('is-playing', !pv.paused);
     if (btnPlay) btnPlay.setAttribute('aria-label', pv.paused ? 'Play' : 'Pause');
   }
+  var userPaused = false;
   function toggle() {
-    if (pv.paused) { onlyPlaying(pv); var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
-    else pv.pause();
+    if (pv.paused) {
+      userPaused = false;
+      onlyPlaying(pv);
+      var p = pv.play(); if (p && p.catch) p.catch(function () {});
+    } else {
+      userPaused = true;
+      pv.pause();
+    }
   }
   function seekTo(clientX) {
     if (!prog || !isFinite(pv.duration)) return;
@@ -141,11 +148,10 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-        if (pv.paused && !reduce) { onlyPlaying(pv); var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
-      } else if (!pv.paused && !e.isIntersecting) {
-        pv.pause();
-      } else if (!pv.paused && e.isIntersecting && e.intersectionRatio < 0.5) {
-        pv.pause();
+        if (pv.paused && !reduce && !userPaused) { onlyPlaying(pv); var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
+      } else {
+        if (!pv.paused) pv.pause();
+        userPaused = false;
       }
     });
   }, { threshold: [0, 0.5, 0.75] });
