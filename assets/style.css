@@ -197,3 +197,14 @@ html.js .rv.in{opacity:1;transform:none}
   .vbar{gap:10px}
   .vmeta .vn{display:none}
 }
+
+/* header: solid backdrop once the page has scrolled */
+header{transition:box-shadow .28s ease}
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(11,10,9,.92);
+  -webkit-backdrop-filter:blur(16px) saturate(115%);
+  backdrop-filter:blur(16px) saturate(115%);
+  border-bottom:1px solid rgba(246,242,235,.07);
+  opacity:0;transition:opacity .28s ease}
+header.scrolled::before{opacity:1}
+@media (prefers-reduced-motion:reduce){header::before{transition:none}}

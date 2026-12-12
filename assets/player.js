@@ -1,4 +1,23 @@
 (function () {
+
+  /* ---------- header backdrop on scroll ---------- */
+  var head = document.querySelector('header');
+  if (head) {
+    var ticking = false;
+    var syncHead = function () {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y > 24) head.classList.add('scrolled'); else head.classList.remove('scrolled');
+    };
+    var queueHead = function () {
+      if (!ticking) { ticking = true; (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(syncHead); }
+    };
+    syncHead();
+    window.addEventListener('scroll', queueHead, { passive: true });
+    window.addEventListener('resize', queueHead);
+    window.addEventListener('load', syncHead);
+  }
+
   var videos = [].slice.call(document.querySelectorAll('video'));
   if (!videos.length) return;
   var reduce = false;
