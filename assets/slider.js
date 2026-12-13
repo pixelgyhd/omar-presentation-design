@@ -36,6 +36,36 @@
     else root.scrollTo({ left: left, behavior: 'smooth' });
   }
 
+  /* depth: cards to the right of the active one recede, darken and shrink */
+  var touched = [];
+  function depth(i) {
+    if (reduce) return;
+    var w = cards[0].offsetWidth || 1;
+    var base = cards[0].offsetLeft;
+    var x = root.scrollLeft;
+    var keep = [];
+    for (var j = i - 1; j <= i + 4; j++) {
+      if (j < 0 || j >= cards.length) continue;
+      var c = cards[j];
+      var k = (c.offsetLeft - base - x) / w;
+      if (k < -0.6) continue;
+      var m = Math.max(0, Math.min(k, 1.6));
+      c.style.setProperty('--ry', (-m * 3.2).toFixed(2) + 'deg');
+      c.style.setProperty('--sc', (1 - m * 0.035).toFixed(3));
+      c.style.setProperty('--tz', (-m * 36).toFixed(1) + 'px');
+      c.style.setProperty('--sh', (m * 0.26).toFixed(3));
+      keep.push(j);
+    }
+    for (var q = 0; q < touched.length; q++) {
+      if (keep.indexOf(touched[q]) === -1) {
+        var o = cards[touched[q]];
+        o.style.removeProperty('--ry'); o.style.removeProperty('--sc');
+        o.style.removeProperty('--tz'); o.style.removeProperty('--sh');
+      }
+    }
+    touched = keep;
+  }
+
   var raf = 0;
   function paint() {
     raf = 0;
@@ -45,6 +75,7 @@
       var m = maxScroll();
       fillEl.style.width = (m > 0 ? (root.scrollLeft / m) * 100 : 100) + '%';
     }
+    depth(i);
   }
   function queue() { if (!raf) raf = requestAnimationFrame(paint); }
 

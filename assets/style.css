@@ -336,6 +336,41 @@ html{scroll-padding-top:88px}
   background:linear-gradient(to left,#0B0A09 18%,rgba(11,10,9,.92) 55%,rgba(11,10,9,0) 100%)}
 @media(max-width:760px){.dfade{width:calc(var(--pad) + clamp(26px,7vw,44px))}}
 
+
+/* ---- pass 5: hero filmstrip + depth on the designs track -------------- */
+.hero{position:relative}
+.heroband{position:absolute;inset:0 0 auto 0;height:min(72vh,640px);overflow:hidden;
+  pointer-events:none;z-index:0}
+.hrow{display:flex;gap:clamp(10px,1.4vw,18px);height:100%;width:max-content;
+  animation:heroDrift 110s linear infinite;will-change:transform}
+.hrow img{height:100%;width:auto;aspect-ratio:16/9;object-fit:cover;display:block;flex:0 0 auto;
+  border:1px solid rgba(241,236,227,.07)}
+@keyframes heroDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.herofade{position:absolute;inset:0 0 auto 0;height:min(72vh,640px);pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(11,10,9,.9) 0%,rgba(11,10,9,.76) 30%,
+    rgba(11,10,9,.9) 64%,#0B0A09 97%)}
+.hero .wrap{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.hrow{animation:none}}
+@media(max-width:620px){
+  .heroband,.herofade{height:min(64vh,520px)}
+  .hrow{gap:8px}
+  /* half the frames on a phone: same seamless loop, half the layer to paint */
+  .hrow img:nth-child(4n+2),.hrow img:nth-child(4n+4){display:none}
+  .herofade{background:linear-gradient(180deg,rgba(11,10,9,.93) 0%,rgba(11,10,9,.8) 30%,
+    rgba(11,10,9,.92) 64%,#0B0A09 97%)}
+}
+
+/* depth: the track recedes to the right, the active slide sits flat */
+.dtrack{perspective:2400px;perspective-origin:18% 50%}
+.dcard{transform:translate3d(0,0,var(--tz,0px)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transform-origin:0% 50%}
+.dshot::after{content:"";position:absolute;inset:0;background:#0B0A09;
+  opacity:var(--sh,0);pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .dcard{transform:none}
+  .dshot::after{opacity:0}
+}
+
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:#070606}
 .lb.on{display:flex}
