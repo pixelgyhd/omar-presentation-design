@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Omar Ahmed — presentation design</title><meta name="description" content="Presentation design studio: PowerPoint decks built with structure, identity, motion and sound."><meta name="theme-color" content="#0B0A09"><script>document.documentElement.className="js"</script><link rel="stylesheet" href="assets/style.css?v=3"><script src="assets/player.js?v=6" defer></script></head><body>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Omar Ahmed — presentation design</title><meta name="description" content="Presentation design studio: PowerPoint decks built with structure, identity, motion and sound."><meta name="theme-color" content="#0B0A09"><script>document.documentElement.className="js"</script><link rel="stylesheet" href="assets/style.css?v=3"><script src="assets/player.js?v=7" defer></script></head><body>
 <header><div class="wrap hd">
   <a class="brand" href="index.html"><b>Omar Ahmed</b><span class="lat">Presentation design</span></a>
   <nav>
@@ -16,12 +16,13 @@
 
 <span id="work"></span>
 <div class="reel full rv" id="sidra">
-  <div class="thumb plain">
-      <a class="thumblink" href="work/sidra.html" aria-label="Open the Sidra concept deck">
-        <img src="media/slides/sidra-01.jpg" alt="Sidra concept deck — cover slide">
+  <div class="thumb">
+      <a class="thumblink" href="work/sidra.html" aria-label="Watch the Sidra concept deck">
+        <video src="media/video/sidra.mp4" poster="media/slides/sidra-01.jpg" muted loop playsinline preload="none" data-card data-autoplay="desktop" data-duration="1:49"></video>
+        <div class="vmeta"><span class="pl"><svg class="i-play" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span><span class="vd">1:49</span><span class="vn">Sidra · 11 slides</span></div>
       </a>
     </div>
-  <div class="cap"><span class="k">01 — CONCEPT / REAL ESTATE · ARABIC</span><span class="k lat">Concept · 11 slides</span></div>
+  <div class="cap"><span class="k">01 — CONCEPT / REAL ESTATE · ARABIC</span><span class="k lat">Motion · 1:49 · 11 slides</span></div>
   <div class="deckline">
     <h3><bdi>سدرة</bdi> — a compound in Sheikh Zayed</h3>
     <p>A self-initiated concept, not client work: duotone photography, a drawn master plan, one gold accent.</p>
@@ -66,6 +67,4 @@
 <script>
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-var sv=document.getElementById('deckvideo'),sb=document.getElementById('snd');
-if(sv&&sb){sb.addEventListener('click',function(){sv.muted=!sv.muted;sb.textContent=sv.muted?'Sound on':'Mute';});}
 </script></body></html>

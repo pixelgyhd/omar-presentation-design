@@ -100,10 +100,13 @@
     if (btnPlay) btnPlay.setAttribute('aria-label', pv.paused ? 'Play' : 'Pause');
   }
   var userPaused = false;
+  var sndLabel = null;
   function toggle() {
     if (pv.paused) {
       userPaused = false;
       onlyPlaying(pv);
+      /* a deliberate tap may start with sound; autoplay never does */
+      if (pv.hasAttribute('data-sound-on-play') && pv.muted) { pv.muted = false; if (sndLabel) sndLabel(); }
       var p = pv.play(); if (p && p.catch) p.catch(function () {});
     } else {
       userPaused = true;
@@ -128,10 +131,10 @@
   paint();
 
   if (btnSnd) {
-    function sndLabel() {
+    sndLabel = function () {
       btnSnd.textContent = pv.muted ? 'Sound on' : 'Mute';
       btnSnd.classList.toggle('on', !pv.muted);
-    }
+    };
     btnSnd.addEventListener('click', function () { pv.muted = !pv.muted; sndLabel(); });
     sndLabel();
   }
