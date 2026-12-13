@@ -86,6 +86,30 @@
   var cur = document.getElementById('vcur');
   var tot = document.getElementById('vtot');
 
+  /* ---------- playback states: loading and failure must be visible ---------- */
+  var errEl = player ? player.querySelector('.verr') : null;
+  var ERR = 'The video did not load. Tap play to try again.';
+  function setLoading(on) {
+    if (player) player.classList.toggle('is-loading', !!on);
+    if (btnPlay) btnPlay.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+  function clearError() {
+    if (player) player.classList.remove('is-error');
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+  }
+  function showError(msg) {
+    setLoading(false);
+    if (player) player.classList.add('is-error');
+    if (errEl) { errEl.textContent = msg || ERR; errEl.hidden = false; }
+  }
+  function retry() {
+    clearError();
+    setLoading(true);
+    var s = pv.getAttribute('data-retry-src');
+    if (s && !pv.getAttribute('src')) pv.setAttribute('src', s);
+    try { pv.load(); } catch (e) {}
+  }
+
   function paint() {
     var d = isFinite(pv.duration) ? pv.duration : 0;
     if (fill) fill.style.width = d ? (pv.currentTime / d * 100) + '%' : '0%';
@@ -107,10 +131,13 @@
       onlyPlaying(pv);
       /* a deliberate tap may start with sound; autoplay never does */
       if (pv.hasAttribute('data-sound-on-play') && pv.muted) { pv.muted = false; if (sndLabel) sndLabel(); }
-      var p = pv.play(); if (p && p.catch) p.catch(function () {});
+      if (!pv.getAttribute('src')) retry(); else { clearError(); setLoading(true); }
+      var p = pv.play();
+      if (p && p.catch) p.catch(function () { showError(ERR); });
     } else {
       userPaused = true;
       pv.pause();
+      setLoading(false);
     }
   }
   function seekTo(clientX) {
@@ -128,6 +155,19 @@
   pv.addEventListener('timeupdate', paint);
   pv.addEventListener('loadedmetadata', paint);
   pv.addEventListener('ended', paint);
+  pv.addEventListener('playing', function () { setLoading(false); clearError(); });
+  pv.addEventListener('canplay', function () { if (pv.paused) setLoading(false); });
+  pv.addEventListener('seeked', function () { if (pv.paused) setLoading(false); });
+  pv.addEventListener('waiting', function () { setLoading(true); });
+  pv.addEventListener('stalled', function () { if (!pv.paused) setLoading(true); });
+  pv.addEventListener('error', function () {
+    var s = pv.getAttribute('src') || pv.currentSrc;
+    if (s) pv.setAttribute('data-retry-src', s);
+    showError(ERR);
+    /* drop the dead source so the poster stays clean instead of a broken-media glyph */
+    if (pv.getAttribute('src')) { pv.removeAttribute('src'); try { pv.load(); } catch (e) {} }
+  });
+  pv.addEventListener('ended', function () { setLoading(false); });
   paint();
 
   if (btnSnd) {
@@ -178,9 +218,10 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-        if (pv.paused && !reduce && !userPaused && allowAuto(pv)) { onlyPlaying(pv); var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
+        if (pv.paused && !reduce && !userPaused && allowAuto(pv)) { onlyPlaying(pv); setLoading(true); var p = pv.play(); if (p && p.catch) p.catch(function () { setLoading(false); }); }
       } else {
         if (!pv.paused) pv.pause();
+        setLoading(false);
         userPaused = false;
       }
     });
