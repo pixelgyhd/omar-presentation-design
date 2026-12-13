@@ -208,3 +208,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
   opacity:0;transition:opacity .28s ease}
 header.scrolled::before{opacity:1}
 @media (prefers-reduced-motion:reduce){header::before{transition:none}}
+
+/* card stills and held stage */
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.stage img{width:100%;height:auto;display:block;background:#000}
+.reel .thumb.plain::after{display:none}
