@@ -246,3 +246,13 @@ html{scroll-padding-top:88px}
   .reel.full .thumb{aspect-ratio:1.45}
   .reel.full .vmeta{bottom:12px}
 }
+
+/* photo credits under the player: the Wikimedia licences require attribution,
+   so this line is part of the page, small but readable on a phone */
+.credit{margin:14px 0 0;max-width:96ch;font-size:12px;line-height:1.75;color:var(--dim)}
+.credit b{font-weight:400;color:var(--ink)}
+.credit a{color:var(--brass);border-bottom:1px solid rgba(195,163,121,.4);padding-bottom:1px;transition:.3s}
+.credit a:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:620px){
+  .credit{margin-top:12px;font-size:11.5px;line-height:1.85;max-width:none}
+}
