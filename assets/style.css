@@ -230,3 +230,19 @@ html{scroll-padding-top:88px}
 .reel.full .thumb{aspect-ratio:1.6}
 .reel.full .thumb video,.reel.full .thumb img{height:100%;object-fit:contain;aspect-ratio:auto}
 .reel.full .thumb::after{display:none}
+/* keep the badge off the artwork: the frame sits at the top, the badge in the
+   band below it, so the credit and the disclaimer on the cover stay readable */
+.reel.full .thumb video,.reel.full .thumb img{object-position:center top}
+@media(max-width:620px){
+  .reel.full .vmeta{padding:5px 11px 5px 7px}
+  .reel.full .vmeta .pl{width:17px;height:17px}
+  .reel.full .vmeta .pl svg{width:6px;height:7px}
+  .reel.full .vmeta .vd{font-size:9.5px}
+}
+/* the badge belongs to the card, not the frame: let the link fill the card so
+   the badge lands in the band under the frame, clear of the cover's credits */
+.reel.full .thumblink{display:block;height:100%}
+@media(max-width:620px){
+  .reel.full .thumb{aspect-ratio:1.45}
+  .reel.full .vmeta{bottom:12px}
+}
