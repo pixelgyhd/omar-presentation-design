@@ -213,3 +213,20 @@ header.scrolled::before{opacity:1}
 .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .stage img{width:100%;height:auto;display:block;background:#000}
 .reel .thumb.plain::after{display:none}
+
+/* ---- pass 3: mobile header, card framing, label cleanup ---- */
+html{scroll-padding-top:88px}
+@media(max-width:620px){
+  header{padding:16px 0}
+  .hd{gap:12px;flex-wrap:nowrap}
+  .brand{gap:0;min-width:0}
+  .brand span{display:none}
+  .brand b{font-size:13.5px;white-space:nowrap}
+  nav{font-size:11.5px;white-space:nowrap;gap:10px}
+  .ph{padding-top:150px}
+}
+/* the concept cover is a full frame with the word near its bottom edge:
+   show the whole frame inside the card instead of bleeding it into the edge */
+.reel.full .thumb{aspect-ratio:1.6}
+.reel.full .thumb video,.reel.full .thumb img{height:100%;object-fit:contain;aspect-ratio:auto}
+.reel.full .thumb::after{display:none}
