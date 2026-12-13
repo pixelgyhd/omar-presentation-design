@@ -23,6 +23,14 @@
   var reduce = false;
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
+  /* data-autoplay="desktop" keeps a video still on phones until it is tapped */
+  function narrow() {
+    try { return matchMedia('(max-width: 720px)').matches; } catch (e) { return false; }
+  }
+  function allowAuto(v) {
+    return !(v && v.getAttribute('data-autoplay') === 'desktop' && narrow());
+  }
+
   function fmt(t) {
     if (!isFinite(t) || t < 0) return '0:00';
     var m = Math.floor(t / 60), s = Math.floor(t % 60);
@@ -47,7 +55,7 @@
         if (r > bestR) { bestR = r; best = v; }
       });
       cards.forEach(function (v) {
-        if (v === best && bestR >= 0.35 && !reduce) {
+        if (v === best && bestR >= 0.35 && !reduce && allowAuto(v)) {
           if (v.paused) { onlyPlaying(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         } else if (!v.paused) {
           v.pause();
@@ -82,7 +90,7 @@
     var d = isFinite(pv.duration) ? pv.duration : 0;
     if (fill) fill.style.width = d ? (pv.currentTime / d * 100) + '%' : '0%';
     if (cur) cur.textContent = fmt(pv.currentTime);
-    if (tot) tot.textContent = fmt(d);
+    if (tot) tot.textContent = d ? fmt(d) : (pv.getAttribute('data-duration') || fmt(d));
     if (prog) {
       prog.setAttribute('aria-valuemax', String(Math.round(d)));
       prog.setAttribute('aria-valuenow', String(Math.round(pv.currentTime)));
@@ -167,7 +175,7 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-        if (pv.paused && !reduce && !userPaused) { onlyPlaying(pv); var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
+        if (pv.paused && !reduce && !userPaused && allowAuto(pv)) { onlyPlaying(pv); var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
       } else {
         if (!pv.paused) pv.pause();
         userPaused = false;
